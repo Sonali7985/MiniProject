@@ -1,3 +1,4 @@
+// frontend/src/pages/Interviews.jsx
 import { useState } from "react";
 
 export default function Interviews({ user }) {
