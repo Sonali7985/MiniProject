@@ -1,3 +1,4 @@
+// frontend/src/pages/Attendance.jsx
 import { useState } from "react";
 
 export default function Attendance({ user }) {
