@@ -1,4 +1,4 @@
-
+// frontend/src/pages/Papers.jsx
 import { useState } from "react";
 
 export default function Papers({ user }) {
