@@ -1,58 +1,73 @@
 // frontend/src/components/Navbar.jsx
 import { Link, useLocation } from "react-router-dom";
 
-export default function Navbar({ user, onLogout }) {
-  const location = useLocation(); // Tells us which page we are on right now!
+const ROLE_COLORS = {
+  STUDENT: "#2563eb",
+  TEACHER: "#16a34a",
+  ADMIN: "#d97706",
+};
 
-  // Helper function to highlight the active button
-  const linkStyle = (path) => ({
-    color: location.pathname === path ? "#38bdf8" : "white",
-    textDecoration: "none",
-    fontWeight: location.pathname === path ? "bold" : "normal",
-    padding: "8px 12px",
-    borderRadius: "6px",
-    backgroundColor: location.pathname === path ? "#0f172a" : "transparent",
-  });
-
-  // Badge color based on key
-  const badgeColor =
-    user.role === "STUDENT" ? "#2563eb" : user.role === "TEACHER" ? "#16a34a" : "#d97706";
+export default function Navbar({ user, theme, onToggleTheme, onResetDemo, onLogout }) {
+  const location = useLocation();
+  const isActive = (path) => (location.pathname === path ? "nav-link active" : "nav-link");
 
   return (
-    <nav style={{
-      display: "flex",
-      flexWrap: "wrap",
-      gap: "12px",
-      padding: "14px 24px",
-      background: "#1e293b",
-      color: "white",
-      alignItems: "center",
-      boxShadow: "0 2px 8px rgba(0,0,0,0.15)"
-    }}>
-      <strong style={{ fontSize: "18px", marginRight: "10px" }}>🏫 SmartCampus</strong>
+    <header className="navbar">
+      <div className="navbar-inner">
+        <Link to="/" className="brand">
+          <span>🏫</span>
+          <span>SmartCampus</span>
+        </Link>
 
-      <Link to="/" style={linkStyle("/")}>📊 Attendance</Link>
-      <Link to="/papers" style={linkStyle("/papers")}>📚 Exam Papers</Link>
+        <nav className="nav-links" aria-label="Main navigation">
+          <Link to="/" className={isActive("/")}>
+            📊 Attendance
+          </Link>
+          <Link to="/papers" className={isActive("/papers")}>
+            📚 Exam Papers
+          </Link>
+          {user.role === "STUDENT" && (
+            <Link to="/ats" className={isActive("/ats")}>
+              🤖 Resume ATS
+            </Link>
+          )}
+          <Link to="/interviews" className={isActive("/interviews")}>
+            🎟️ Interview Slots
+          </Link>
+        </nav>
 
-      {/* Only Students see the Resume Robot */}
-      {user.role === "STUDENT" && (
-        <Link to="/ats" style={linkStyle("/ats")}>🤖 Resume ATS</Link>
-      )}
+        <div className="nav-actions">
+          <span
+            className="role-pill"
+            style={{ backgroundColor: ROLE_COLORS[user.role] || "#475569" }}
+            title={user.department || user.role}
+          >
+            {user.name} • {user.role}
+          </span>
 
-      <Link to="/interviews" style={linkStyle("/interviews")}>🎟️ Interview Slots</Link>
+          <button
+            type="button"
+            className="btn btn-nav btn-sm"
+            onClick={onToggleTheme}
+            title="Toggle light/dark theme"
+          >
+            {theme === "dark" ? "☀️ Light" : "🌙 Dark"}
+          </button>
 
-      {/* Right side: User Badge & Logout */}
-      <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "12px" }}>
-        <span style={{ background: badgeColor, padding: "4px 10px", borderRadius: "20px", fontSize: "13px", fontWeight: "bold" }}>
-          {user.name} • {user.role}
-        </span>
-        <button
-          onClick={onLogout}
-          style={{ padding: "6px 12px", background: "#ef4444", color: "white", border: "none", borderRadius: "6px", cursor: "pointer" }}
-        >
-          Logout
-        </button>
+          <button
+            type="button"
+            className="btn btn-nav btn-sm"
+            onClick={onResetDemo}
+            title="Restore sample demo data"
+          >
+            ↺ Reset
+          </button>
+
+          <button type="button" className="btn btn-danger btn-sm" onClick={onLogout}>
+            Logout
+          </button>
+        </div>
       </div>
-    </nav>
+    </header>
   );
 }
