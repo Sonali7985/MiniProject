@@ -35,7 +35,7 @@ export default function Login({ onLogin }) {
           <div style={{ fontSize: "34px", marginBottom: "6px" }}>🏫</div>
           <h1 style={{ fontSize: "24px", marginBottom: "6px" }}>SmartCampus Portal</h1>
           <p className="page-subtitle">
-            Attendance, question papers, ATS resume check &amp; placement slots in one place.
+            Attendance, question papers &amp; ATS resume check in one place.
           </p>
         </div>
 
@@ -61,9 +61,9 @@ export default function Login({ onLogin }) {
               Portal Role
             </label>
             <select id="login-role" value={role} onChange={(e) => setRole(e.target.value)}>
-              <option value="STUDENT">Student — Attendance, Papers, ATS &amp; Slots</option>
+              <option value="STUDENT">Student — Attendance, Papers &amp; ATS</option>
               <option value="TEACHER">Teacher — Mark Classes, Upload Papers &amp; Leaves</option>
-              <option value="ADMIN">Admin — Full Controls &amp; Placement Drives</option>
+              <option value="ADMIN">Admin — Full Controls &amp; Approvals</option>
             </select>
           </div>
 

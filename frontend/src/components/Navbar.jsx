@@ -31,9 +31,6 @@ export default function Navbar({ user, theme, onToggleTheme, onResetDemo, onLogo
               🤖 Resume ATS
             </Link>
           )}
-          <Link to="/interviews" className={isActive("/interviews")}>
-            🎟️ Interview Slots
-          </Link>
         </nav>
 
         <div className="nav-actions">

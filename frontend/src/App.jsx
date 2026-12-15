@@ -1,14 +1,44 @@
-import { useState } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
-import Login from "./pages/Login";
 import Attendance from "./pages/Attendance";
+import Login from "./pages/Login";
 import Papers from "./pages/Papers";
 import ResumeATS from "./pages/ResumeATS";
-import Interviews from "./pages/Interviews";
+import { loadFromStorage, resetDemoStorage, saveToStorage, STORAGE_KEYS } from "./utils/storage";
 
 export default function App() {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => loadFromStorage(STORAGE_KEYS.USER, null));
+  const [theme, setTheme] = useState(() => loadFromStorage(STORAGE_KEYS.THEME, "light"));
+  const [toast, setToast] = useState("");
+  const [resetTick, setResetTick] = useState(0);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    saveToStorage(STORAGE_KEYS.THEME, theme);
+  }, [theme]);
+
+  useEffect(() => {
+    if (user) {
+      saveToStorage(STORAGE_KEYS.USER, user);
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.USER);
+    }
+  }, [user]);
+
+  useEffect(() => {
+    if (!toast) return undefined;
+    const timer = setTimeout(() => setToast(""), 3200);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  const notify = (message) => setToast(message);
+
+  const handleResetDemo = () => {
+    resetDemoStorage();
+    setResetTick((tick) => tick + 1);
+    notify("Demo data restored to defaults.");
+  };
 
   if (!user) {
     return <Login onLogin={(userData) => setUser(userData)} />;
@@ -16,17 +46,38 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <div style={{ minHeight: "100vh", backgroundColor: "#f1f5f9", fontFamily: "sans-serif" }}>
-        <Navbar user={user} onLogout={() => setUser(null)} />
+      <div className="app-shell">
+        <Navbar
+          user={user}
+          theme={theme}
+          onToggleTheme={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
+          onResetDemo={handleResetDemo}
+          onLogout={() => setUser(null)}
+        />
 
-        <div style={{ maxWidth: "950px", margin: "0 auto", padding: "30px 20px" }}>
+        <main className="app-main" key={resetTick}>
           <Routes>
-            <Route path="/" element={<Attendance user={user} />} />
-            <Route path="/papers" element={<Papers user={user} />} />
-            <Route path="/ats" element={<ResumeATS />} />
-            <Route path="/interviews" element={<Interviews user={user} />} />
+            <Route path="/" element={<Attendance user={user} onNotify={notify} />} />
+            <Route path="/papers" element={<Papers user={user} onNotify={notify} />} />
+            <Route
+              path="/ats"
+              element={
+                user.role === "STUDENT" ? (
+                  <ResumeATS onNotify={notify} />
+                ) : (
+                  <Navigate to="/" replace />
+                )
+              }
+            />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-        </div>
+        </main>
+
+        {toast && (
+          <div className="toast-banner" role="status" aria-live="polite">
+            {toast}
+          </div>
+        )}
       </div>
     </BrowserRouter>
   );

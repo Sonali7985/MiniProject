@@ -7,7 +7,6 @@ export const STORAGE_KEYS = {
   LEAVE_REQUESTS: "smartcampus_leaves_v1",
   PAPERS: "smartcampus_papers_v1",
   BOOKMARKS: "smartcampus_paper_bookmarks_v1",
-  SLOTS: "smartcampus_interview_slots_v1",
 };
 
 export const DEFAULT_SUBJECTS = [
@@ -72,14 +71,6 @@ export const DEFAULT_PAPERS = [
     content:
       "1. Normalize the given relation up to BCNF.\n2. Write SQL queries using GROUP BY, HAVING, and window functions.\n3. Explain ACID properties and 2-Phase Locking.",
   },
-];
-
-export const DEFAULT_SLOTS = [
-  { id: 1, company: "Google Campus Drive", role: "SWE Intern", date: "2026-12-18", time: "10:00 AM", bookedBy: "Rohan" },
-  { id: 2, company: "Google Campus Drive", role: "SWE Intern", date: "2026-12-18", time: "10:20 AM", bookedBy: null },
-  { id: 3, company: "Microsoft Internship", role: "Explore Intern", date: "2026-12-19", time: "11:00 AM", bookedBy: null },
-  { id: 4, company: "Microsoft Internship", role: "Explore Intern", date: "2026-12-19", time: "11:20 AM", bookedBy: null },
-  { id: 5, company: "Atlassian Placement", role: "SDE-1", date: "2026-12-20", time: "02:30 PM", bookedBy: null },
 ];
 
 export function loadFromStorage(key, fallback) {
